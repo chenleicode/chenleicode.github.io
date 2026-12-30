@@ -1,3 +1,12 @@
+.centered-doc .vp-doc h2 {
+  border-top: none;
+  padding-top: 0;
+}
+
+.centered-doc .vp-doc h2 .header-anchor {
+  top: 0;
+}
+
 @media (min-width: 1280px) {
   /* 左侧留出与 VitePress 右侧导航等宽的空间，让正文相对页面居中。 */
   .centered-doc .VPDoc.has-aside:not(.has-sidebar) {
