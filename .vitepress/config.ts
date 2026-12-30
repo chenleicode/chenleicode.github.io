@@ -14,8 +14,8 @@ export default defineConfig({
   srcExclude: ['notes/**'],
 
   transformPageData({ relativePath, frontmatter }) {
-    if (relativePath.startsWith('posts/') && relativePath !== 'posts/index.md') {
-      frontmatter.pageClass = [frontmatter.pageClass, 'blog-post'].filter(Boolean).join(' ')
+    if (relativePath.startsWith('posts/') || relativePath === 'me.md') {
+      frontmatter.pageClass = [frontmatter.pageClass, 'centered-doc'].filter(Boolean).join(' ')
     }
   },
 

@@ -1,7 +1,7 @@
 ---
 footer: false
 sidebar: false
-aside: false
+outline: false
 ---
 
 <PostList />
