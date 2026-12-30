@@ -35,13 +35,11 @@ async function loadPosts(render: boolean) {
     render
   }).load()
 
-  return posts
-    .filter(({ url }) => url !== '/posts/' && url !== '/posts')
-    .sort((a, b) => {
-      const dateA = new Date(a.frontmatter.date)
-      const dateB = new Date(b.frontmatter.date)
-      return dateB.getTime() - dateA.getTime()
-    })
+  return posts.sort((a, b) => {
+    const dateA = new Date(a.frontmatter.date)
+    const dateB = new Date(b.frontmatter.date)
+    return dateB.getTime() - dateA.getTime()
+  })
 }
 
 export async function generateRSS(config: SiteConfig) {

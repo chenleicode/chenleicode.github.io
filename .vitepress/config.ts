@@ -14,7 +14,7 @@ export default defineConfig({
   srcExclude: ['notes/**'],
 
   transformPageData({ relativePath, frontmatter }) {
-    if (relativePath.startsWith('posts/') || relativePath === 'me.md') {
+    if (relativePath === 'posts.md' || relativePath.startsWith('posts/') || relativePath === 'me.md') {
       frontmatter.pageClass = [frontmatter.pageClass, 'centered-doc'].filter(Boolean).join(' ')
     }
   },
@@ -27,7 +27,7 @@ export default defineConfig({
   themeConfig: {
     logo: { src: '/avatar.jpg', width: 24, height: 24 },
     nav: [
-      { text: '博客', link: '/posts', activeMatch: '/posts/' },
+      { text: '博客', link: '/posts', activeMatch: '^/posts(?:/|$)' },
       // { text: '演讲', link: '/talks' },
       // { text: '笔记', link: '/notes/delete-local-branch', activeMatch: '/notes/' },
       { text: '关于我', link: '/me' }
