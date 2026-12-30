@@ -13,6 +13,12 @@ export default defineConfig({
   srcDir: './content',
   srcExclude: ['notes/**'],
 
+  transformPageData({ relativePath, frontmatter }) {
+    if (relativePath.startsWith('posts/') && relativePath !== 'posts/index.md') {
+      frontmatter.pageClass = [frontmatter.pageClass, 'blog-post'].filter(Boolean).join(' ')
+    }
+  },
+
   head: [
     ['link', { rel: 'icon', href: '/avatar.jpg' }],
     ['link', { rel: 'alternate', type: 'application/rss+xml', title: '陈磊', href: '/feed.xml' }]

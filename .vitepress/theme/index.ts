@@ -4,6 +4,7 @@ import type { Theme } from 'vitepress'
 import CustomHome from './components/CustomHome.vue'
 import BackToPostList from './components/BackToPostList.vue'
 import PostList from './components/PostList.vue'
+import './style.css'
 
 export default {
   extends: DefaultTheme,
